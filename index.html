@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SELPPA - South East London Portfolio Pathway in Anaesthesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #003d82;
+            --secondary-color: #0066cc;
+            --accent-color: #00a3e0;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--white);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-nav img {
+            height: 50px;
+            background: white;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 120px 2rem 80px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--white);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        section p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: var(--bg-light);
+            border-left: 4px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box p {
+            color: var(--text-light);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card h4 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .card ul {
+            list-style-position: inside;
+            color: var(--text-light);
+        }
+
+        .card ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .view-profile-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.6rem 1.2rem;
+            background: var(--secondary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .view-profile-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Profile Details */
+        .profile-details {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--bg-light);
+        }
+
+        .profile-details.active {
+            display: block;
+        }
+
+        .profile-short {
+            display: block;
+        }
+
+        .profile-short.hidden {
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: var(--white);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-nav">
+                <div class="logo-text">SELPPA</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#programme">Programme</a></li>
+                <li><a href="#leaders">Leaders</a></li>
+                <li><a href="#apply">Apply</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>South East London Portfolio Pathway in Anaesthesia</h1>
+        <p>A structured, RCOA-recognised CESR programme supporting non-HEE and international doctors toward specialist registration in anaesthesia</p>
+    </div>
+
+    <section id="about" class="container">
+        <h2>About SELPPA</h2>
+        <p>The South East London Portfolio Pathway in Anaesthesia (SELPPA) is a collaborative CESR programme established in August 2023 to support non-HEE trained and international doctors in their pathway towards achieving specialist registration in Anaesthesia in the UK.</p>
+        
+        <div class="highlight-box">
+            <h3>RCOA Recognition</h3>
+            <p>SELPPA is officially recognised by the Royal College of Anaesthetists (RCOA) for delivering Portfolio Pathway training leading to Certificate of Eligibility for Specialist Registration (CESR). This recognition ensures our programme meets the highest standards for specialist training in anaesthesia.</p>
+        </div>
+
+        <p>Founded by Dr George Mathew (Lewisham and Greenwich NHS Trust) and Dr Vedahari Prabhakar Ponnaiah (Guy's and St Thomas' NHS Foundation Trust), SELPPA provides a structured training pathway that mirrors the GMC and RCOA requirements for CESR equivalence.</p>
+        
+        <p>The programme operates across three major NHS institutions in Southeast London, offering comprehensive exposure to all aspects of anaesthetic practice including subspecialties such as cardiothoracics, neuroanaesthesia, paediatrics, obstetrics, and intensive care medicine.</p>
+    </section>
+
+    <section id="programme" style="background: var(--bg-light);">
+        <div class="container">
+            <h2>The Programme</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Structured Training</h3>
+                    <p>Our programme follows the 2021 CCT in Anaesthetics Curriculum, covering all Stage 2 and Stage 3 modules. Fellows rotate through multiple training sites, gaining experience in:</p>
+                    <ul>
+                        <li>General anaesthesia across all surgical specialties</li>
+                        <li>Subspecialty anaesthesia (cardiac, thoracic, neuro, paediatric)</li>
+                        <li>Obstetric anaesthesia and analgesia</li>
+                        <li>Pain management</li>
+                        <li>Intensive care medicine</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Educational Support</h3>
+                    <p>Each fellow receives comprehensive educational supervision including:</p>
+                    <ul>
+                        <li>Allocated Educational and Clinical Supervisors</li>
+                        <li>Regular ARCP-style review meetings (3-6 monthly)</li>
+                        <li>Annual appraisals on the SARD system</li>
+                        <li>Access to weekly trainee teaching sessions</li>
+                        <li>£800 annual study leave budget</li>
+                        <li>Support for examinations and assessments</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Portfolio Development</h3>
+                    <p>Fellows build a comprehensive portfolio demonstrating equivalence to CCT training:</p>
+                    <ul>
+                        <li>Clinical competency evidence (WPBAs)</li>
+                        <li>Audit and quality improvement projects</li>
+                        <li>Research and publications</li>
+                        <li>Teaching and education activities</li>
+                        <li>Leadership and management experience</li>
+                        <li>Professional development activities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 3rem;">
+                <h3>Why Choose SELPPA?</h3>
+                <p>SELPPA offers a unique combination of structured training, educational support, and career progression opportunities. Our programme is specifically designed for doctors who have trained outside traditional UK training pathways but are committed to achieving specialist registration through the CESR route. With RCOA recognition and placements across three prestigious NHS trusts, SELPPA provides an exceptional platform for your career development.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="leaders">
+        <div class="container">
+            <h2>Programme Leaders</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Dr George Mathew</h3>
+                    <h4>MBBS, FRCA, EDRA | Lead, SELPPA | Lewisham and Greenwich NHS Trust</h4>
+                    <div class="profile-short">
+                        <p>Consultant Anaesthetist at Lewisham Hospital since 2009. Founder and Lead of SELPPA, with extensive leadership experience including roles as Governance Lead, Trauma and Orthopaedic Lead, and Clinical Director. Dedicated to supporting non-HEE and international doctors in their progression toward specialist registration.</p>
+                    </div>
+                    <div class="profile-details">
+                        <h4 style="color: var(--secondary-color); margin-top: 1rem;">Clinical Expertise</h4>
+                        <ul>
+                            <li>Consultant Anaesthetist since 2009</li>
+                            <li>Specialist in Trauma and Orthopaedic Anaesthesia</li>
+                            <li>Advanced Regional Anaesthesia techniques</li>
+                            <li>Perioperative medicine and enhanced recovery</li>
+                        </ul>
+                        <h4 style="color: var(--secondary-color); margin-top: 1rem;">Leadership Roles</h4>
+                        <ul>
+                            <li>Founder and Lead of SELPPA (2023-present)</li>
+                            <li>Clinical Director of Anaesthetics</li>
+                            <li>Governance Lead for Anaesthetics Department</li>
+                            <li>Trauma and Orthopaedic Anaesthesia Lead</li>
+                        </ul>
+                        <h4 style="color: var(--secondary-color); margin-top: 1rem;">Education & Training</h4>
+                        <ul>
+                            <li>Educational Supervisor for trainees</li>
+                            <li>Mentor for CESR Portfolio Pathway candidates</li>
+                            <li>Active in undergraduate and postgraduate teaching</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="view-profile-btn" onclick="toggleProfile(event, this)">View Full Profile</a>
+                </div>
+                <div class="card">
+                    <h3>Dr Vedahari Prabhakar Ponnaiah</h3>
+                    <h4>Portfolio Pathway Lead, GSTT | Joint Lead for SELPPA</h4>
+                    <div class="profile-short">
+                        <p>Consultant Anaesthetist with specialist expertise in difficult airway management and thoracic anaesthesia. Educational Supervisor for over 15 years, Clinical Fellowship Training Lead, Major General SIA Lead, and Primary FRCA Examiner. Co-founded SELPPA in August 2023 with Dr George Mathew.</p>
+                    </div>
+                    <div class="profile-details">
+                        <h4 style="color: var(--secondary-color); margin-top: 1rem;">Clinical Expertise</h4>
+                        <ul>
+                            <li>Specialist in Difficult Airway Management</li>
+                            <li>Thoracic Anaesthesia specialist</li>
+                            <li>Advanced airway techniques and procedures</li>
+                            <li>Complex surgical anaesthesia</li>
+                        </ul>
+                        <h4 style="color: var(--secondary-color); margin-top: 1rem;">Leadership & Education</h4>
+                        <ul>
+                            <li>Joint Lead for SELPPA (2023-present)</li>
+                            <li>Portfolio Pathway Lead at GSTT</li>
+                            <li>Clinical Fellowship Training Lead</li>
+                            <li>Major General SIA Lead</li>
+                            <li>Educational Supervisor (15+ years)</li>
+                        </ul>
+                        <h4 style="color: var(--secondary-color); margin-top: 1rem;">Professional Activities</h4>
+                        <ul>
+                            <li>Primary FRCA Examiner</li>
+                            <li>Active in curriculum development</li>
+                            <li>Mentor for international medical graduates</li>
+                            <li>Research and publications in anaesthesia</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="view-profile-btn" onclick="toggleProfile(event, this)">View Full Profile</a>
+                </div>
+                <div class="card">
+                    <h3>Dr Huw Thomas</h3>
+                    <h4>Consultant Anaesthetist | Guy's and St Thomas' NHS Foundation Trust</h4>
+                    <div class="profile-short">
+                        <p>Consultant Anaesthetist at GSTT since December 2008. Extensive involvement in medical education including Educational Supervisor since 2012, College Tutor (2019-2025), and Training Lead (2021-2025). Instrumental in formalising the Portfolio Pathway programme at GSTT and expanding it into SELPPA.</p>
+                    </div>
+                    <div class="profile-details">
+                        <h4 style="color: var(--secondary-color); margin-top: 1rem;">Clinical Practice</h4>
+                        <ul>
+                            <li>Consultant Anaesthetist since December 2008</li>
+                            <li>General and specialist anaesthesia</li>
+                            <li>Perioperative care and patient safety</li>
+                            <li>Complex surgical procedures</li>
+                        </ul>
+                        <h4 style="color: var(--secondary-color); margin-top: 1rem;">Educational Leadership</h4>
+                        <ul>
+                            <li>Educational Supervisor (2012-present)</li>
+                            <li>College Tutor (2019-2025)</li>
+                            <li>Training Lead (2021-2025)</li>
+                            <li>Assistant to Portfolio Pathway Lead</li>
+                        </ul>
+                        <h4 style="color: var(--secondary-color); margin-top: 1rem;">Programme Development</h4>
+                        <ul>
+                            <li>Instrumental in formalising Portfolio Pathway at GSTT</li>
+                            <li>Key role in expanding programme into SELPPA</li>
+                            <li>Curriculum design and implementation</li>
+                            <li>Trainee assessment and progression support</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="view-profile-btn" onclick="toggleProfile(event, this)">View Full Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="apply" style="background: var(--bg-light);">
+        <div class="container">
+            <h2>Apply Now - Clinical Fellowship Opportunities</h2>
+            
+            <div class="highlight-box" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: var(--white); border-left: none;">
+                <h3 style="color: var(--white); font-size: 1.8rem; margin-bottom: 1rem;">Clinical Fellows in Anaesthesia – CESR Programme</h3>
+                <p style="color: var(--white); font-size: 1.2rem; margin-bottom: 0.5rem;"><strong>Grade:</strong> ST3+ equivalent Clinical Fellow for a period of 1-4 years</p>
+                <p style="color: var(--white); font-size: 1.2rem;"><strong>Hours:</strong> 40 per week | <strong>On-call:</strong> 1:8 rota</p>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>About the Programme</h3>
+                <p>These posts are for ST3 and above Clinical Fellows who are working towards applying for specialist registration in Anaesthetics via the CESR equivalence route in the southeast London region.</p>
+                <p>The CESR programme will run over a period of 1 to 4 years, depending on the candidate's needs and the availability of training spaces in participating hospitals. It will include working across three hospitals: Guy's and St. Thomas' NHS Foundation Trust (including Evelina Paediatric Hospital), Lewisham General Hospital, and the National Hospital for Neurology and Neurosurgery (NHNN).</p>
+                <p style="margin-top: 1rem; padding: 1rem; background: var(--bg-light); border-radius: 5px;">
+                    <strong>RCOA Recognition:</strong> SELPPA is officially recognised by the Royal College of Anaesthetists for CESR Programme training through the Portfolio Pathway.<br>
+                    <a href="https://www.rcoa.ac.uk/training-careers/training-hub/portfolio-pathway-cesr" target="_blank" style="color: var(--secondary-color); font-weight: 600; text-decoration: underline;">Portfolio Pathway to CESR</a> | 
+                    <a href="https://www.rcoa.ac.uk/training-careers/training-hub/portfolio-pathway/information-portfolio-pathway-applicants" target="_blank" style="color: var(--secondary-color); font-weight: 600; text-decoration: underline;">Information for Applicants</a> | 
+                    <a href="https://www.rcoa.ac.uk/training-careers/training-hub/cesr-programme-recognition" target="_blank" style="color: var(--secondary-color); font-weight: 600; text-decoration: underline;">CESR Programme Recognition</a>
+                </p>
+                <p style="margin-top: 1rem; padding: 1rem; background: #e3f2fd; border-radius: 5px; border-left: 4px solid var(--secondary-color);">
+                    <strong>📄 Official RCOA Document:</strong><br>
+                    Programmes and Sites Recognised for Portfolio Pathway (May 2025)
+                </p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Programme Structure</h3>
+                    <ul>
+                        <li>Structured rotation through all stage 2 and 3 anaesthetic modules</li>
+                        <li>Cardiothoracic, neuroanaesthesia, paediatrics, obstetrics, pain management and ICM</li>
+                        <li>Follows 2021 CCT in Anaesthetics Curriculum (Stages 2 & 3)</li>
+                        <li>Mirrors GMC and RCOA requirements for CESR equivalence</li>
+                        <li>Clinical and non-clinical components including audits, teaching, research</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Supervision & Support</h3>
+                    <ul>
+                        <li>Allocated Educational/Clinical Supervisor</li>
+                        <li>Regular 3-6 monthly ARCP-like meetings</li>
+                        <li>Annual appraisals on L2P system</li>
+                        <li>Consultant supervision in elective and on-call settings</li>
+                        <li>£800 annual study leave budget</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Training Opportunities</h3>
+                    <ul>
+                        <li>Access to weekly trainee teaching sessions</li>
+                        <li>Clinical Governance and Audit meetings</li>
+                        <li>Research and quality improvement projects</li>
+                        <li>Leadership and management skills development</li>
+                        <li>Opportunities for undergraduate teaching</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>Essential Requirements</h3>
+                <div class="grid" style="margin-top: 1rem;">
+                    <div>
+                        <h4 style="color: var(--secondary-color); margin-bottom: 0.5rem;">Qualifications</h4>
+                        <ul>
+                            <li>MBBS or equivalent degree</li>
+                            <li>Eligible for GMC registration</li>
+                            <li>Primary FRCA or equivalent</li>
+                            <li>OR Postgraduate Anaesthesia degree (MD) or equivalent (for International Fellows)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--secondary-color); margin-bottom: 0.5rem;">Experience</h4>
+                        <ul>
+                            <li>Minimum 3 years clinical experience in anaesthesia</li>
+                            <li>Proof of comprehensive clinical experience</li>
+                            <li>Completion of resuscitation courses (ALS, ATLS)</li>
+                            <li>Evidence of audit & research participation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>Training Sites</h3>
+                
+                <h4 style="color: var(--secondary-color); margin-top: 1.5rem; margin-bottom: 0.5rem;">Guy's and St. Thomas' NHS Foundation Trust</h4>
+                <p>Leading teaching hospital providing tertiary and specialist care. Over 100 consultant anaesthetists supporting services including cardiothoracic, vascular, airway, ENT/maxillofacial, paediatrics, women's health, renal, cancer, and more. Strong reputation for leadership at national and international level.</p>
+                
+                <h4 style="color: var(--secondary-color); margin-top: 1.5rem; margin-bottom: 0.5rem;">Lewisham General Hospital</h4>
+                <p>Dynamic DGH providing comprehensive anaesthetic services including:</p>
+                <ul style="margin-top: 0.5rem;">
+                    <li>Regional anaesthesia with full range of ultrasound-guided blocks</li>
+                    <li>Trauma management with dedicated 7-day trauma lists</li>
+                    <li>24-hour obstetric epidural service</li>
+                    <li>Advanced airway management</li>
+                    <li>Bariatrics, colorectal and major abdominal surgery</li>
+                </ul>
+                
+                <h4 style="color: var(--secondary-color); margin-top: 1.5rem; margin-bottom: 0.5rem;">National Hospital for Neurology and Neurosurgery</h4>
+                <p>The UK's largest neurological case centre providing 3-month rotation opportunities in:</p>
+                <ul style="margin-top: 0.5rem;">
+                    <li>Major vascular and spinal procedures</li>
+                    <li>Pituitary and stereotactic surgery</li>
+                    <li>Interventional neuroradiology</li>
+                    <li>14-bed Neurocritical Care Unit</li>
+                    <li>24-hour emergency neurosurgical service</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 2rem;">
+                <h3>How to Apply</h3>
+                <p style="margin-bottom: 0;">For further information about this exciting opportunity and to apply, please contact the programme leaders through the contact details provided below in the Contact Information section.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact Information</h2>
+        <div class="highlight-box">
+            <h3>Get in Touch</h3>
+            <p>For inquiries about SELPPA and the Portfolio Pathway programme, please contact the programme leaders at the respective NHS Trusts:</p>
+            <ul style="list-style: none; margin-top: 1.5rem; color: var(--text-light);">
+                <li style="margin-bottom: 1rem;"><strong>Lewisham and Greenwich NHS Trust</strong><br>Dr George Mathew - SELPPA Lead</li>
+                <li style="margin-bottom: 1rem;"><strong>Guy's and St Thomas' NHS Foundation Trust</strong><br>Dr Vedahari Prabhakar Ponnaiah - Portfolio Pathway Lead & Joint SELPPA Lead</li>
+                <li><strong>Guy's and St Thomas' NHS Foundation Trust</strong><br>Dr Huw Thomas - Assistant to Portfolio Pathway Lead</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 SELPPA - South East London Portfolio Pathway in Anaesthesia</p>
+        <p style="margin-top: 0.5rem;">A collaborative initiative between Lewisham and Greenwich NHS Trust, Guy's and St Thomas' NHS Foundation Trust, and the National Hospital for Neurology and Neurosurgery</p>
+    </footer>
+
+    <script>
+        function toggleProfile(event, button) {
+            event.preventDefault();
+            
+            // Find the parent card
+            const card = button.closest('.card');
+            
+            // Find the profile details div
+            const profileDetails = card.querySelector('.profile-details');
+            const profileShort = card.querySelector('.profile-short');
+            
+            // Toggle visibility
+            if (profileDetails.classList.contains('active')) {
+                profileDetails.classList.remove('active');
+                profileShort.classList.remove('hidden');
+                button.textContent = 'View Full Profile';
+            } else {
+                profileDetails.classList.add('active');
+                profileShort.classList.add('hidden');
+                button.textContent = 'Hide Profile';
+            }
+        }
+    </script>
+</body>
+</html>
